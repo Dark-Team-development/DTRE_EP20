@@ -5,6 +5,8 @@ mod f1cb0_data;
 mod helpers;
 mod init;
 mod instruments;
+mod physics;
+mod physics_curves;
 mod rts;
 mod run;
 

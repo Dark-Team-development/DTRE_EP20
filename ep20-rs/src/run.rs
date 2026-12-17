@@ -1436,6 +1436,10 @@ unsafe fn run_body(eng: *mut u8, loco: *mut c_void, dt: f32) {
         }
     }
 
+    if crate::physics::enabled() {
+        crate::physics::apply(eng, lp, s, ft, dt);
+    }
+
     {
         let v = cab_word(0x19) == 2
             && cab_word(0x1d6) == 2
@@ -1939,5 +1943,8 @@ unsafe fn run_body(eng: *mut u8, loco: *mut c_void, dt: f32) {
         set_disp_word(G_CABIN, 0x81, 1);
     }
 
+    if crate::physics::enabled() {
+        ft = crate::physics::finish(s, ft);
+    }
     wr32(s, 0, ft);
 }
