@@ -1,0 +1,15 @@
+[package]
+name = "ep20"
+version = "0.1.0"
+edition = "2021"
+description = "New EP20.dll"
+
+[lib]
+name = "EP20"
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"
+strip = true
